@@ -51,6 +51,7 @@ const projects=[
  {year:2026,range:'2021–2026',client:'DuckyPrinted',type:'E-commerce · operación y pagos',desc:'Construcción y evolución de una tienda en línea para productos personalizados: catálogo, panel administrativo, gestión de pedidos y pagos con Webpay. El archivo también contiene una versión .NET anterior y material de pruebas e integración.',evidence:'LiteShop · EShopLite · _business/webpay.php · integracion webpayplus'},
  {year:2022,range:'2022–2026',client:'OpenSoft',type:'Workflow y aplicaciones batch',desc:'Mantención y desarrollo de workflows empresariales para solicitudes, aprobaciones, formularios dinámicos, usuarios, indicadores y reportes. También incluye aplicaciones batch para cargas y avisos automatizados, junto con procedimientos SQL de soporte.',evidence:'OpenFlow/ECR · OpenFormulario · OpenNet · OpenSupport · SQL/procedimientos · procesos batch.'},
  {year:2026,range:'2024–2026',client:'LiteShop',type:'Plataforma e-commerce · producto SaaS',desc:'Desarrollo de LiteShop como plataforma de comercio electrónico, con backend PHP, frontend React/TypeScript, administración y gestión de tiendas. También hay módulos de pagos, integraciones de despacho, privacidad y adecuación normativa.',evidence:'frontend/src · _business · LiteShop_scripts · módulo órdenes'},
+ {year:2026,range:'2026',client:'Agentic Development Framework (ADF)',type:'Framework · agentes de IA y desarrollo de software',desc:'Implementación inicial de un framework en Python para coordinar tareas de desarrollo con agentes de IA, supervisión humana y registro auditable de las ejecuciones.',evidence:'ADF v1.rtf · pyproject.toml · src/adf · tests'},
  {year:2025,range:'2025–2026',client:'AI-200',type:'API · laboratorio de IA',desc:'Pequeña API en FastAPI con endpoints de estado y saludo, identificada como AI-200 Lab. El repositorio incluye configuración para contenedores y un worker.',evidence:'ai200-lab/api/main.py · Dockerfile · worker.py'},
  {year:2025,range:'2025',client:'Italinnea',type:'Sitio web · mantención',desc:'Mantención del sitio y su panel de administración, con ajustes de configuración, editor de contenido, pie de página y catálogo.',evidence:'propuestas italinnea.rtf · app/Http/Controllers · resources/views/*.blade.php · routes/web.php · mantencion 6 dic.txt · italinnea_sitio2.sql'},
  {year:2024,range:'2024',client:'Fynsa',type:'Inventario · órdenes de compra · telefonía',desc:'Sistema interno para consultar órdenes de compra, recepcionar y retirar productos con lectura de códigos de barra, junto con pantallas de anexos y registros de grabaciones telefónicas. El respaldo conserva frontend y vistas de ambos flujos, aunque no todos los controladores están incluidos.',evidence:'UPM/fynsa · application/controllers/Asterisk.php · views/grabacion*.php · assets/js/app/ordencompra.js · recepcion.js · retiro.js · código fuente revisado en 2024'},
@@ -75,6 +76,7 @@ const technologies={
  'DuckyPrinted':['PHP','MySQL','JavaScript','HTML/CSS','ASP.NET / C#','Webpay Plus','Composer'],
  'OpenSoft':['ASP clásico','VB.NET','C# / .NET Framework','SQL Server','JavaScript','VBScript','XML / JSON','Excel'],
  'LiteShop':['PHP','React','TypeScript','Vite','MySQL / SQL','Webpay Plus','Composer'], 'AI-200':['Python','FastAPI','Docker'],
+ 'Agentic Development Framework (ADF)':['Python 3.11+','TOML','Git','Codex App Server','unittest'],
  'Italinnea':['Laravel','PHP','Blade','JavaScript','Summernote','SQL'], 'Fynsa':['PHP','CodeIgniter 3','JavaScript','jQuery','Bootstrap','Chart.js','WebCodeCam / QR'],
  'Cecodisa':['ASP clásico','VBScript','SQL / base de datos'], 'DWM Proyectos':['PHP','ASP clásico','HTML/CSS','JavaScript','Excel','CSV'],
  'Proyectos particulares':['PHP','MySQL','JavaScript','HTML/CSS'], 'FreelanceTeam':['JavaScript','HTML/CSS'],
@@ -171,9 +173,17 @@ const projectDetails={
   {name:'Intranet de apoderados',desc:'Portal para que las familias consulten información académica y asistencia, horarios, avisos y recursos escolares, con mensajería para comunicarse con los docentes.',tech:['.NET','SQL Server','CSS','HTML','JavaScript']},
  ],
  'LiteShop':[
-  {name:'Tienda y experiencia de compra',desc:'Frontend de catálogo y compra con gestión de productos y tiendas.',tech:['React','TypeScript','Vite','PHP']},
+  {name:'Tienda y experiencia de compra',desc:'Frontend de catálogo y compra con gestión de productos y tiendas. El catálogo prioriza los productos destacados y los marcados como «Próximamente». En el checkout se muestran el precio original, el porcentaje de descuento y el precio final redondeado.',tech:['React','TypeScript','Vite','PHP']},
   {name:'Panel de administración y gestión',desc:'Administración de tiendas, pedidos, usuarios y configuración.',tech:['PHP','React','TypeScript','MySQL / SQL']},
-  {name:'Pagos, despacho y privacidad',desc:'Integraciones de pago y despacho, enlaces externos y módulos de privacidad/cumplimiento.',tech:['PHP','Webpay Plus','SQL','APIs HTTP']}
+  {name:'Pagos, despacho y privacidad',desc:'Integraciones de pago y despacho, enlaces externos y módulos de privacidad/cumplimiento.',tech:['PHP','Webpay Plus','SQL','APIs HTTP']},
+  {name:'Dashboard de ventas y pedidos',desc:'Panel con indicadores de operación, evolución diaria de ventas pagadas y distribución de pedidos, con filtros por período. Un procedimiento SQL ajusta el límite del período y la validación de comprobantes de transferencia.',tech:['React','TypeScript','PHP','MySQL / SQL']},
+  {name:'Contenido y banners de la portada',desc:'Edición de beneficios y secciones informativas desde el panel, con un carrusel de banners de categorías configurable.',tech:['React','TypeScript','PHP','MySQL / SQL']},
+  {name:'Analítica de la tienda',desc:'Integración de la etiqueta de Google Analytics en el frontend de la tienda.',tech:['Google Analytics','JavaScript']}
+ ],
+ 'Agentic Development Framework (ADF)':[
+  {name:'CLI y configuración de proyectos',desc:'Comando adf para inicializar y validar proyectos, consultar ejecuciones y tareas, y revisar informes y aprobaciones.',tech:['Python','TOML','unittest']},
+  {name:'Orquestación y ejecución de tareas',desc:'Registro de agentes, planes y tareas, asignación según disponibilidad y dependencias, y almacenamiento de resultados con un historial de eventos. Incluye un adaptador inicial para Codex App Server.',tech:['Python','JSON / JSONL','Codex App Server']},
+  {name:'Integración y preparación de versiones',desc:'Aislamiento de tareas con Git worktrees, registro de aprobaciones y controles de calidad, y preparación de notas de versión, etiquetas Git y manifiestos de paquetes Python.',tech:['Python','Git','wheel / sdist']}
  ],
  'OpenSoft':[
   {name:'Workflow',desc:'Flujos empresariales para solicitudes, aprobaciones, formularios dinámicos, usuarios, indicadores y reportes, con procedimientos SQL de soporte.',tech:['ASP clásico','VB.NET','C# / .NET','SQL Server / T‑SQL','JavaScript','Excel']},
@@ -236,7 +246,7 @@ document.querySelector('#work-total').textContent=projects.reduce((total,p)=>tot
 function render(){
  const q=search.value.trim().toLocaleLowerCase('es');
  const decadeAccents={2000:'#c16b43',2010:'#367c78',2020:'#5d67a5'};
- const order2026={'LiteShop':0,'Proyecto Título - Ingeniería Informática':1,'DuckyPrinted':2,'IBuddyLive':3};
+ const order2026={'Agentic Development Framework (ADF)':0,'LiteShop':1,'Proyecto Título - Ingeniería Informática':2,'DuckyPrinted':3,'IBuddyLive':4};
  const list=projects.filter(p=>{const rows=detailsFor(p);const text=p.client+' '+p.type+' '+p.desc+' '+p.evidence+' '+(technologies[p.client]||[]).join(' ')+' '+rows.map(r=>r.name+' '+r.desc+' '+r.tech.join(' ')).join(' ');return text.toLocaleLowerCase('es').includes(q)});
  document.querySelector('#count').textContent=`${list.length} de ${projects.length} clientes/grupos`;empty.style.display=list.length?'none':'block';
  const groups=new Map();for(const p of list){if(!groups.has(p.year))groups.set(p.year,[]);groups.get(p.year).push(p)}
